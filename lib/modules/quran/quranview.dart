@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:islami_app/core/gen/assets.gen.dart';
 import 'package:islami_app/core/models/sura_data_model.dart';
 import 'package:islami_app/core/theme/app_colors.dart';
+import 'package:islami_app/modules/quran/quran_details_view.dart';
 import 'package:islami_app/modules/quran/widgets/sura_item.dart';
 
 class QuranView extends StatefulWidget {
@@ -757,7 +758,16 @@ class _QuranViewState extends State<QuranView> {
                   physics: NeverScrollableScrollPhysics(),
                   padding: EdgeInsets.symmetric(horizontal: 20),
                   itemBuilder: (context, index) {
-                    return SuraItem(suraDataModel: _filteredSuraList[index]);
+                    return SuraItem(
+                      suraDataModel: _filteredSuraList[index],
+                      onTap: () {
+                        Navigator.pushNamed(
+                          context,
+                          QuranDetailsView.routeName,
+                          arguments: _filteredSuraList[index],
+                        );
+                      },
+                    );
                   },
                   separatorBuilder: (context, index) {
                     return Divider(indent: 25, endIndent: 25);
