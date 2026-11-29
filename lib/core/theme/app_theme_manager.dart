@@ -5,6 +5,19 @@ abstract class AppThemeManager {
   static ThemeData getThemeData() => ThemeData(
     primaryColor: AppColors.primary,
     scaffoldBackgroundColor: AppColors.darkBlack,
+    appBarTheme: AppBarThemeData(
+      elevation: 0,
+      surfaceTintColor: Colors.transparent,
+      backgroundColor: Colors.transparent,
+      centerTitle: true,
+      titleTextStyle: TextStyle(
+        fontFamily: 'Janna',
+        fontWeight: FontWeight.bold,
+        fontSize: 20,
+        color: AppColors.primary,
+      ),
+      iconTheme: IconThemeData(color: AppColors.primary),
+    ),
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       type: BottomNavigationBarType.fixed,
       backgroundColor: AppColors.primary,
