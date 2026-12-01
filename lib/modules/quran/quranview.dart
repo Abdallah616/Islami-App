@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:islami_app/core/gen/assets.gen.dart';
 import 'package:islami_app/core/models/sura_data_model.dart';
 import 'package:islami_app/core/theme/app_colors.dart';
+import 'package:islami_app/core/utils/shared_pref_storage_utils.dart';
 import 'package:islami_app/modules/quran/quran_details_view.dart';
+import 'package:islami_app/modules/quran/widgets/most_recently_card.dart';
 import 'package:islami_app/modules/quran/widgets/sura_item.dart';
 
 class QuranView extends StatefulWidget {
@@ -632,10 +635,30 @@ class _QuranViewState extends State<QuranView> {
 
   List<SuraDataModel> _filteredSuraList = [];
 
+  List<SuraDataModel> _mostRecentlySuras = [];
+
   @override
   void initState() {
     super.initState();
+    _loadRecentlyList();
     _filteredSuraList = _surasList;
+  }
+
+  void _loadRecentlyList() async {
+    final recentlyList = await SharedPrefStorageUtils.getRecentlyList();
+    final List<SuraDataModel> newList = recentlyList.map((suraNumber) {
+      return _surasList.firstWhere((element) {
+        return element.id == suraNumber;
+      });
+    }).toList();
+    setState(() {
+      _mostRecentlySuras = newList;
+    });
+  }
+
+  void addSuraToList(SuraDataModel data) {
+    SharedPrefStorageUtils.addSura(data.id);
+    _loadRecentlyList();
   }
 
   void _onSearch(String value) {
@@ -706,43 +729,43 @@ class _QuranViewState extends State<QuranView> {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 10,
               children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                  child: Text('Most Recently', style: theme.titleMedium),
-                ),
-                SizedBox(
-                  height: 150,
-                  child: ListView.separated(
-                    padding: EdgeInsets.symmetric(horizontal: 20),
-                    scrollDirection: Axis.horizontal,
-                    itemBuilder: (context, index) {
-                      return Container(
-                        padding: EdgeInsets.all(14),
-                        decoration: BoxDecoration(
-                          color: AppColors.primary,
-                          borderRadius: BorderRadius.circular(20),
+                if (_mostRecentlySuras.isNotEmpty)
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 5,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20.0),
+                        child: Text('Most Recently', style: theme.titleMedium),
+                      ),
+                      SizedBox(
+                        height: 150,
+                        child: ListView.separated(
+                          padding: EdgeInsets.symmetric(horizontal: 20),
+                          scrollDirection: Axis.horizontal,
+                          itemBuilder: (context, index) {
+                            return Bounceable(
+                              onTap: () {
+                                addSuraToList(_mostRecentlySuras[index]);
+                                Navigator.pushNamed(
+                                  context,
+                                  QuranDetailsView.routeName,
+                                  arguments: _mostRecentlySuras[index],
+                                );
+                              },
+                              child: MostRecentlyCard(
+                                dataModel: _mostRecentlySuras[index],
+                              ),
+                            );
+                          },
+                          separatorBuilder: (context, index) {
+                            return SizedBox(width: 10);
+                          },
+                          itemCount: _mostRecentlySuras.length,
                         ),
-                        child: Row(
-                          children: [
-                            Column(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: [
-                                Text('Al-Anbiya', style: theme.headlineSmall),
-                                Text('الأنبياء', style: theme.headlineSmall),
-                                Text('112 Verses', style: theme.titleSmall),
-                              ],
-                            ),
-                            Assets.images.mostRecentImg.image(),
-                          ],
-                        ),
-                      );
-                    },
-                    separatorBuilder: (context, index) {
-                      return SizedBox(width: 10);
-                    },
-                    itemCount: 5,
+                      ),
+                    ],
                   ),
-                ),
               ],
             ),
             Column(
@@ -761,6 +784,7 @@ class _QuranViewState extends State<QuranView> {
                     return SuraItem(
                       suraDataModel: _filteredSuraList[index],
                       onTap: () {
+                        addSuraToList(_filteredSuraList[index]);
                         Navigator.pushNamed(
                           context,
                           QuranDetailsView.routeName,

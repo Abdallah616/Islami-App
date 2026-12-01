@@ -69,7 +69,6 @@ class _QuranDetailsViewState extends State<QuranDetailsView> {
   List<String> verses = [];
   Future<void> loadData(String suraId) async {
     String content = await rootBundle.loadString("assets/quran/$suraId.txt");
-    log(content);
     verses = content.split('\n');
     setState(() {});
   }

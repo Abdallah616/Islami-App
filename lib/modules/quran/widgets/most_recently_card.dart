@@ -1,0 +1,34 @@
+import 'package:flutter/material.dart';
+import 'package:islami_app/core/gen/assets.gen.dart';
+import 'package:islami_app/core/models/sura_data_model.dart';
+import 'package:islami_app/core/theme/app_colors.dart';
+
+class MostRecentlyCard extends StatelessWidget {
+  final SuraDataModel dataModel;
+  const MostRecentlyCard({super.key, required this.dataModel});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context).textTheme;
+    return Container(
+      padding: EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: AppColors.primary,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        children: [
+          Column(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              Text(dataModel.nameEN, style: theme.headlineSmall),
+              Text(dataModel.nameAR, style: theme.headlineSmall),
+              Text('${dataModel.ayaNumbers} Verse', style: theme.titleSmall),
+            ],
+          ),
+          Assets.images.mostRecentImg.image(),
+        ],
+      ),
+    );
+  }
+}
