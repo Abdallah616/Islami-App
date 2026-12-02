@@ -283,6 +283,26 @@ class $AssetsImagesGen {
   AssetGenImage get mostRecentImg =>
       const AssetGenImage('assets/images/most_recent_img.png');
 
+  /// File path: assets/images/onboarding_img_1.png
+  AssetGenImage get onboardingImg1 =>
+      const AssetGenImage('assets/images/onboarding_img_1.png');
+
+  /// File path: assets/images/onboarding_img_2.png
+  AssetGenImage get onboardingImg2 =>
+      const AssetGenImage('assets/images/onboarding_img_2.png');
+
+  /// File path: assets/images/onboarding_img_3.png
+  AssetGenImage get onboardingImg3 =>
+      const AssetGenImage('assets/images/onboarding_img_3.png');
+
+  /// File path: assets/images/onboarding_img_4.png
+  AssetGenImage get onboardingImg4 =>
+      const AssetGenImage('assets/images/onboarding_img_4.png');
+
+  /// File path: assets/images/onboarding_img_5.png
+  AssetGenImage get onboardingImg5 =>
+      const AssetGenImage('assets/images/onboarding_img_5.png');
+
   /// File path: assets/images/quran_background_img.png
   AssetGenImage get quranBackgroundImg =>
       const AssetGenImage('assets/images/quran_background_img.png');
@@ -315,6 +335,11 @@ class $AssetsImagesGen {
     headerImg,
     leftCornerImg,
     mostRecentImg,
+    onboardingImg1,
+    onboardingImg2,
+    onboardingImg3,
+    onboardingImg4,
+    onboardingImg5,
     quranBackgroundImg,
     rightCornerImg,
     sebhaBackGround,
