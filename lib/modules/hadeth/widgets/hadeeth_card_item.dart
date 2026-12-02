@@ -14,7 +14,7 @@ class HadeethCardItem extends StatelessWidget {
       padding: EdgeInsets.only(left: 12, top: 12, right: 12),
       decoration: BoxDecoration(
         image: DecorationImage(
-          image: Assets.images.hadithCardBackGround.provider(),
+          image: Assets.images.hadithCardBackground.provider(),
         ),
         color: AppColors.primary,
         borderRadius: BorderRadius.circular(20),

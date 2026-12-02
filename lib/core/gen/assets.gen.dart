@@ -263,9 +263,9 @@ class $AssetsImagesGen {
   AssetGenImage get bottomDecorationImg =>
       const AssetGenImage('assets/images/bottom_decoration_img.png');
 
-  /// File path: assets/images/hadithCardBackGround.png
-  AssetGenImage get hadithCardBackGround =>
-      const AssetGenImage('assets/images/hadithCardBackGround.png');
+  /// File path: assets/images/hadith_card_background.png
+  AssetGenImage get hadithCardBackground =>
+      const AssetGenImage('assets/images/hadith_card_background.png');
 
   /// File path: assets/images/hadith_img.png
   AssetGenImage get hadithImg =>
@@ -291,6 +291,18 @@ class $AssetsImagesGen {
   AssetGenImage get rightCornerImg =>
       const AssetGenImage('assets/images/right_corner_img.png');
 
+  /// File path: assets/images/sebha_back_ground.png
+  AssetGenImage get sebhaBackGround =>
+      const AssetGenImage('assets/images/sebha_back_ground.png');
+
+  /// File path: assets/images/sebha_body_img.png
+  AssetGenImage get sebhaBodyImg =>
+      const AssetGenImage('assets/images/sebha_body_img.png');
+
+  /// File path: assets/images/sebha_head_img.png
+  AssetGenImage get sebhaHeadImg =>
+      const AssetGenImage('assets/images/sebha_head_img.png');
+
   /// File path: assets/images/splashLogo.svg
   SvgGenImage get splashLogo =>
       const SvgGenImage('assets/images/splashLogo.svg');
@@ -298,13 +310,16 @@ class $AssetsImagesGen {
   /// List of all assets
   List<dynamic> get values => [
     bottomDecorationImg,
-    hadithCardBackGround,
+    hadithCardBackground,
     hadithImg,
     headerImg,
     leftCornerImg,
     mostRecentImg,
     quranBackgroundImg,
     rightCornerImg,
+    sebhaBackGround,
+    sebhaBodyImg,
+    sebhaHeadImg,
     splashLogo,
   ];
 }
