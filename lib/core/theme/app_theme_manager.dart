@@ -53,6 +53,11 @@ abstract class AppThemeManager {
         fontWeight: FontWeight.bold,
         color: AppColors.white,
       ),
+      bodyLarge: TextStyle(
+        fontFamily: 'Janna',
+        fontWeight: FontWeight.bold,
+        color: AppColors.darkBlack,
+      ),
     ),
   );
 }
