@@ -39,9 +39,7 @@ class _HadethViewState extends State<HadethView> {
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-            child: Assets.images.headerImg.image(
-              colorBlendMode: BlendMode.srcATop,
-            ),
+            child: Assets.images.headerImg.image(),
           ),
           Expanded(
             child: CarouselSlider(

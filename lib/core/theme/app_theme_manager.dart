@@ -42,6 +42,12 @@ abstract class AppThemeManager {
         fontWeight: FontWeight.bold,
         color: AppColors.darkBlack,
       ),
+      headlineMedium: TextStyle(
+        fontFamily: 'Janna',
+        fontWeight: FontWeight.bold,
+        fontSize: 36,
+        color: AppColors.white,
+      ),
       titleSmall: TextStyle(
         fontFamily: 'Janna',
         fontWeight: FontWeight.bold,
