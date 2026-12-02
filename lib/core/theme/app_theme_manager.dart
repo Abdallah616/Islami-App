@@ -5,6 +5,19 @@ abstract class AppThemeManager {
   static ThemeData getThemeData() => ThemeData(
     primaryColor: AppColors.primary,
     scaffoldBackgroundColor: AppColors.darkBlack,
+    appBarTheme: AppBarThemeData(
+      elevation: 0,
+      surfaceTintColor: Colors.transparent,
+      backgroundColor: Colors.transparent,
+      centerTitle: true,
+      titleTextStyle: TextStyle(
+        fontFamily: 'Janna',
+        fontWeight: FontWeight.bold,
+        fontSize: 20,
+        color: AppColors.primary,
+      ),
+      iconTheme: IconThemeData(color: AppColors.primary),
+    ),
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       type: BottomNavigationBarType.fixed,
       backgroundColor: AppColors.primary,
@@ -29,6 +42,12 @@ abstract class AppThemeManager {
         fontWeight: FontWeight.bold,
         color: AppColors.darkBlack,
       ),
+      headlineMedium: TextStyle(
+        fontFamily: 'Janna',
+        fontWeight: FontWeight.bold,
+        fontSize: 36,
+        color: AppColors.white,
+      ),
       titleSmall: TextStyle(
         fontFamily: 'Janna',
         fontWeight: FontWeight.bold,
@@ -39,6 +58,11 @@ abstract class AppThemeManager {
         fontFamily: 'Janna',
         fontWeight: FontWeight.bold,
         color: AppColors.white,
+      ),
+      bodyLarge: TextStyle(
+        fontFamily: 'Janna',
+        fontWeight: FontWeight.bold,
+        color: AppColors.darkBlack,
       ),
     ),
   );
