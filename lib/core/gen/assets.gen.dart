@@ -229,6 +229,12 @@ class $AssetsIconsGen {
   SvgGenImage get hadethIcon =>
       const SvgGenImage('assets/icons/hadeth_icon.svg');
 
+  /// File path: assets/icons/pause_icon.svg
+  SvgGenImage get pauseIcon => const SvgGenImage('assets/icons/pause_icon.svg');
+
+  /// File path: assets/icons/play_icon.svg
+  SvgGenImage get playIcon => const SvgGenImage('assets/icons/play_icon.svg');
+
   /// File path: assets/icons/quran_icon.svg
   SvgGenImage get quranIcon => const SvgGenImage('assets/icons/quran_icon.svg');
 
@@ -245,14 +251,26 @@ class $AssetsIconsGen {
   /// File path: assets/icons/time_icon.svg
   SvgGenImage get timeIcon => const SvgGenImage('assets/icons/time_icon.svg');
 
+  /// File path: assets/icons/volume_high_icon.svg
+  SvgGenImage get volumeHighIcon =>
+      const SvgGenImage('assets/icons/volume_high_icon.svg');
+
+  /// File path: assets/icons/volume_mute_icon.svg
+  SvgGenImage get volumeMuteIcon =>
+      const SvgGenImage('assets/icons/volume_mute_icon.svg');
+
   /// List of all assets
   List<dynamic> get values => [
     hadethIcon,
+    pauseIcon,
+    playIcon,
     quranIcon,
     radioIcon,
     sebhaIcon,
     suraNumberFrameImg,
     timeIcon,
+    volumeHighIcon,
+    volumeMuteIcon,
   ];
 }
 
@@ -307,6 +325,10 @@ class $AssetsImagesGen {
   AssetGenImage get quranBackgroundImg =>
       const AssetGenImage('assets/images/quran_background_img.png');
 
+  /// File path: assets/images/radio_background_img.png
+  AssetGenImage get radioBackgroundImg =>
+      const AssetGenImage('assets/images/radio_background_img.png');
+
   /// File path: assets/images/right_corner_img.png
   AssetGenImage get rightCornerImg =>
       const AssetGenImage('assets/images/right_corner_img.png');
@@ -322,6 +344,10 @@ class $AssetsImagesGen {
   /// File path: assets/images/sebha_head_img.png
   AssetGenImage get sebhaHeadImg =>
       const AssetGenImage('assets/images/sebha_head_img.png');
+
+  /// File path: assets/images/sound_wave_img.png
+  AssetGenImage get soundWaveImg =>
+      const AssetGenImage('assets/images/sound_wave_img.png');
 
   /// File path: assets/images/splashLogo.svg
   SvgGenImage get splashLogo =>
@@ -341,10 +367,12 @@ class $AssetsImagesGen {
     onboardingImg4,
     onboardingImg5,
     quranBackgroundImg,
+    radioBackgroundImg,
     rightCornerImg,
     sebhaBackGround,
     sebhaBodyImg,
     sebhaHeadImg,
+    soundWaveImg,
     splashLogo,
   ];
 }
