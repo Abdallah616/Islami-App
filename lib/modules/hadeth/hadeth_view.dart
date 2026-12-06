@@ -3,9 +3,11 @@ import 'dart:developer';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bounceable/flutter_bounceable.dart';
 import 'package:islami_app/core/gen/assets.gen.dart';
 import 'package:islami_app/core/models/hadeeth_data_model.dart';
 import 'package:islami_app/core/theme/app_colors.dart';
+import 'package:islami_app/modules/hadeth/hadeth_details_view.dart';
 import 'package:islami_app/modules/hadeth/widgets/hadeeth_card_item.dart';
 
 class HadethView extends StatefulWidget {
